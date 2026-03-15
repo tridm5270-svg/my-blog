@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Cá Nhân Của Tôi</title>
+    <style>
+        /* CSS để làm đẹp trang web */
+        :root {
+            --primary-color: #2d3436;
+            --accent-color: #0984e3;
+            --bg-color: #f9f9f9;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        header {
+            background: white;
+            padding: 2rem 0;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        nav {
+            margin-top: 1rem;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        article {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        article:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: var(--accent-color);
+        }
+
+        .meta {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* Nút đơn giản */
+        .btn-read {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 8px 16px;
+            background: var(--accent-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🖋️ My Creative Blog</h1>
+    <nav>
+        <a href="#">Trang chủ</a>
+        <a href="#">Bài viết</a>
+        <a href="#">Giới thiệu</a>
+    </nav>
+</header>
+
+<div class="container">
+    <article>
+        <div class="meta">Ngày 14 tháng 03, 2026 | Lập trình</div>
+        <h2>Hành trình bắt đầu làm Blog</h2>
+        <p>Hôm nay tôi quyết định tạo một trang blog cá nhân để chia sẻ những suy nghĩ và kiến thức của mình. Lập trình web không khó như tôi tưởng...</p>
+        <a href="#" class="btn-read" onclick="alert('Tính năng đọc thêm đang được phát triển!')">Đọc thêm</a>
+    </article>
+
+    <article>
+        <div class="meta">Ngày 12 tháng 03, 2026 | Đời sống</div>
+        <h2>Tại sao tối giản lại quan trọng?</h2>
+        <p>Trong một thế giới đầy tiếng ồn, việc giữ cho không gian sống và tâm trí tối giản giúp chúng ta tập trung vào những điều thực sự giá trị...</p>
+        <a href="#" class="btn-read">Đọc thêm</a>
+    </article>
+</div>
+
+<footer>
+    <p>&copy; 2026 Blog của tôi. Được tạo bởi Gemini.</p>
+</footer>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trình Quản Lý Blog Cá Nhân</title>
+    <style>
+        :root { --primary: #0984e3; --dark: #2d3436; --light: #f4f7f6; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--light); margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        
+        /* Khu vực soạn thảo */
+        .editor-section { background: white; padding: 25px; border-radius: 12px; shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 30px; }
+        input, textarea { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; font-size: 16px; }
+        button { background: var(--primary); color: white; border: none; padding: 12px 25px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+        button:hover { opacity: 0.9; }
+
+        /* Danh sách bài viết */
+        .post-card { background: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; position: relative; border-left: 5px solid var(--primary); }
+        .post-card h3 { margin-top: 0; color: var(--dark); }
+        .post-meta { font-size: 0.85rem; color: #888; margin-bottom: 10px; }
+        .delete-btn { position: absolute; top: 20px; right: 20px; color: #ff7675; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header style="text-align: center; margin-bottom: 40px;">
+        <h1>✍️ My Personal Workspace</h1>
+        <p>Viết và lưu trữ ý tưởng của bạn ngay tại đây.</p>
+    </header>
+
+    <div class="editor-section">
+        <h3>Tạo bài viết mới</h3>
+        <input type="text" id="postTitle" placeholder="Tiêu đề bài viết...">
+        <textarea id="postContent" rows="5" placeholder="Nội dung blog của bạn..."></textarea>
+        <button onclick="savePost()">Xuất bản bài viết</button>
+    </div>
+
+    <div id="blogList"></div>
+</div>
+
+<script>
+    // Hàm hiển thị danh sách bài viết từ LocalStorage
+    function displayPosts() {
+        const blogList = document.getElementById('blogList');
+        const posts = JSON.parse(localStorage.getItem('myBlogPosts')) || [];
+        
+        blogList.innerHTML = '<h2>Các bài viết đã lưu</h2>';
+        
+        posts.reverse().forEach((post, index) => {
+            blogList.innerHTML += `
+                <div class="post-card">
+                    <span class="delete-btn" onclick="deletePost(${posts.length - 1 - index})">Xóa</span>
+                    <div class="post-meta">${post.date}</div>
+                    <h3>${post.title}</h3>
+                    <p>${post.content}</p>
+                </div>
+            `;
+        });
+    }
+
+    // Hàm lưu bài viết mới
+    function savePost() {
+        const title = document.getElementById('postTitle').value;
+        const content = document.getElementById('postContent').value;
+        const date = new Date().toLocaleString('vi-VN');
+
+        if (!title || !content) {
+            alert("Vui lòng nhập đầy đủ tiêu đề và nội dung!");
+            return;
+        }
+
+        const posts = JSON.parse(localStorage.getItem('myBlogPosts')) || [];
+        posts.push({ title, content, date });
+        
+        localStorage.setItem('myBlogPosts', JSON.stringify(posts));
+        
+        // Reset form và cập nhật danh sách
+        document.getElementById('postTitle').value = '';
+        document.getElementById('postContent').value = '';
+        displayPosts();
+    }
+
+    // Hàm xóa bài viết
+    function deletePost(index) {
+        if(confirm("Bạn có chắc muốn xóa bài này không?")) {
+            const posts = JSON.parse(localStorage.getItem('myBlogPosts'));
+            posts.splice(index, 1);
+            localStorage.setItem('myBlogPosts', JSON.stringify(posts));
+            displayPosts();
+        }
+    }
+
+    // Chạy hàm hiển thị khi vừa mở trang
+    displayPosts();
+</script>
+
+</body>
+</html>
